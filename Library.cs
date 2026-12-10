@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
 
 namespace Biblioteksystem
@@ -20,5 +21,19 @@ namespace Biblioteksystem
             books.Add(new Book("The Wheel of Time", "Robert Jordan", 1990));
             books.Add(new Book("Yumi and the Nightmare Painter", "Brandon Sanderson", 2023));
         }
+        
+        public void ShowAllBooks()
+        {
+            foreach (Book book in books)
+            {
+                book.PrintInfo();
+            }
+        }
+
+        public void SearchBook(string? filter)
+        {
+
+        }
+        
     }
 }

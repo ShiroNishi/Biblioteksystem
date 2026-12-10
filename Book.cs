@@ -17,5 +17,12 @@ namespace Biblioteksystem
             Year = year;
         }
 
+        public void PrintInfo()
+        {
+            Console.WriteLine($"\nTittel: {Title}");
+            Console.WriteLine($"Forfatter: {Author}");
+            Console.WriteLine($"Utgivelsesår: {Year}");
+
+        }
     }
 }
