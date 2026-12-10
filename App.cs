@@ -7,5 +7,10 @@ namespace Biblioteksystem
 {
     internal class App
     {
+        public void Run()
+        {
+
+
+        }
     }
 }
