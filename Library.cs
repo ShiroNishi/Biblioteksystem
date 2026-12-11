@@ -32,7 +32,38 @@ namespace Biblioteksystem
 
         public void SearchBook(string? filter)
         {
-
+            Console.WriteLine("\nSkriv søketekst:");
+            var search = Console.ReadLine();
+            if (filter == "1")
+            {
+                foreach (Book book in books)
+                {
+                    if (book.Title.Contains(search))
+                    {
+                        book.PrintInfo();
+                    }
+                }
+            }
+            else if (filter == "2")
+            {
+                foreach (Book book in books)
+                {
+                    if (book.Author.Contains(search))
+                    {
+                        book.PrintInfo();
+                    }
+                }
+            }
+            else if (filter == "3")
+            {
+                foreach (Book book in books)
+                {
+                    if (Convert.ToString(book.Year).Contains(search))
+                    {
+                        book.PrintInfo();
+                    }
+                }
+            }
         }
         
     }
