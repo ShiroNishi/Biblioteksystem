@@ -13,6 +13,11 @@ namespace Biblioteksystem
         {
             Data();
         }
+
+        public void AddBook(Book book)
+        {
+            books.Add(book);
+        }
         public void Data()
         {
             books.Add(new Book("Mistborn", "Brandon Sanderson", 2006));

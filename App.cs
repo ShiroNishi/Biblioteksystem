@@ -19,7 +19,8 @@ namespace Biblioteksystem
                 Console.WriteLine("  1. Se hele biblioteket");
                 Console.WriteLine("  2. Søk etter bok");
                 Console.WriteLine("  3. Legg til bok");
-                Console.WriteLine("  4. Avslutt");
+                Console.WriteLine("  4. Fjern bok");
+                Console.WriteLine("  5. Avslutt");
                 var choice = Console.ReadLine();
                 if (choice == "5") System.Environment.Exit(0);
                 else ChooseAction(choice);
@@ -49,6 +50,10 @@ namespace Biblioteksystem
                     library.SearchBook(filter);
                     break;
                 case "3":
+                    AddBook();
+                    break;
+                case "4":
+
                     break;
                 default:
                     Console.Clear();
@@ -61,7 +66,25 @@ namespace Biblioteksystem
 
         public void AddBook()
         {
-
+            Console.WriteLine("\nHvilken bok vil du legge til?");
+            Console.WriteLine("Skriv tittel:");
+            var name = Console.ReadLine();
+            Console.WriteLine("\nSkriv forfatter:");
+            var author = Console.ReadLine();
+            Console.WriteLine("\nSkriv utgivelsesår:");
+            var year = Console.ReadLine();
+            try
+            {
+                int yearInt = Convert.ToInt16(year);
+                library.AddBook(new Book(name, author, yearInt));
+                Console.WriteLine("Boken er lagt til i biblioteket");
+            }
+            catch 
+            {
+                Console.WriteLine("Utgivelsesår må være et heltall");
+                AddBook();
+            }
+            
         }
     }
 }
